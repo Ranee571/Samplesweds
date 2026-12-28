@@ -205,6 +205,53 @@ dialog img{max-height:74svh;max-width:min(84vw,500px);margin:auto;border-radius:
   .timer b{font-size:10vw}
   .timer span{font-size:12px}
 }
+/* Envelope opening */
+body.unboxing{overflow:hidden}
+.unbox{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:18px;background:#d5ebf8}
+.unbox-stage{position:relative;display:grid;justify-items:center;gap:18px;width:min(92vw,420px);padding-top:8px}
+.unbox .label{color:var(--ink)}
+.envelope{position:relative;width:min(78vw,340px);height:min(52vw,228px);margin-top:118px;filter:drop-shadow(0 18px 24px #23436633)}
+.env-back,.env-pocket,.env-flap,.env-flap-open,.env-letter,.env-seal{position:absolute}
+.env-back{inset:0;border-radius:12px 12px 22px 22px;background:linear-gradient(#eaf6fd,#d5ebf8);box-shadow:inset 0 0 0 2px #fff}
+.env-letter{left:13%;right:13%;top:18%;height:74%;z-index:2;display:grid;align-content:center;justify-items:center;gap:1px;padding:14px 10px 18px;border-radius:14px;background:#fffaf1;color:var(--ink);box-shadow:0 8px 18px #2343661f;opacity:0;transform:translateY(16%) rotate(-1.5deg);transition:transform .9s cubic-bezier(.18,.84,.28,1) .22s,opacity .25s ease .18s}
+.env-letter .script{font-size:32px;line-height:1;color:var(--blue)}
+.env-letter strong{font-family:var(--serif);font-size:clamp(32px,8vw,46px);font-weight:640;letter-spacing:-.04em;line-height:1}
+.env-letter span:last-child{font:800 12px/1.4 Nunito,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--azure)}
+.env-pocket{inset:0;z-index:3;border-radius:0 0 22px 22px;background:
+  linear-gradient(32deg,#d7edf9 0 49.4%,transparent 50%) left bottom/51% 68% no-repeat,
+  linear-gradient(-32deg,#c5e3f5 0 49.4%,transparent 50%) right bottom/51% 68% no-repeat,
+  linear-gradient(#d9eef9,#c3e2f4);
+  clip-path:polygon(0 38%,50% 74%,100% 38%,100% 100%,0 100%);
+  box-shadow:inset 0 1px 0 #ffffffaa}
+.env-flap,.env-flap-open{left:0;right:0;height:64%;transition:opacity .35s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+.env-flap{top:0;z-index:4;background:linear-gradient(#c5e4f6,#93c2e0);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center}
+.env-flap-open{top:-62%;height:72%;z-index:1;background:linear-gradient(#f4fbff,#cfe8f7);clip-path:polygon(0 100%,100% 100%,50% 0);opacity:0;transform:translateY(18px);filter:drop-shadow(0 -1px 0 #ffffff)}
+.env-seal{left:50%;top:52%;z-index:5;width:58px;height:58px;margin:-29px 0 0 -29px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6d79a,#e2a64e 62%,#c9842d);color:#fff8e6;box-shadow:0 5px 0 #b57428,0 8px 14px #8a5a1d33;transition:transform .35s ease,opacity .3s ease}
+.env-seal svg{width:26px;height:23px}
+.unbox.ready .envelope{animation:drop-in .55s cubic-bezier(.16,.84,.3,1)}
+.unbox.open .env-seal{transform:translateY(-10px) scale(1.2) rotate(18deg);opacity:0}
+.unbox.open .env-flap{opacity:0;transform:translateY(-8px) scaleY(.7)}
+.unbox.open .env-flap-open{opacity:1;transform:none}
+.unbox.open .env-letter{opacity:1;transform:translateY(-54%) rotate(1.5deg);z-index:4}
+.unbox-sparkles{position:absolute;inset:0;pointer-events:none}
+.unbox-sparkles svg{position:absolute;width:18px;color:#fffdf4;opacity:0}
+.unbox.open .unbox-sparkles svg{animation:pop-star .9s ease-out forwards}
+.unbox-skip{color:var(--ink)}
+@keyframes drop-in{from{opacity:0;transform:translateY(28px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes pop-star{0%{opacity:0;transform:scale(.4) rotate(-20deg)}40%{opacity:1}100%{opacity:0;transform:translateY(-28px) scale(1.15) rotate(18deg)}}
+.note.just-opened{animation:card-pop .8s cubic-bezier(.16,.84,.3,1)}
+@keyframes card-pop{from{opacity:.2;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+@media(max-width:760px){
+  .envelope{width:min(84vw,320px);height:min(56vw,214px);margin-top:96px}
+  .env-letter .script{font-size:28px}
+  .env-seal{width:50px;height:50px;margin:-25px 0 0 -25px}
+}
+@media(max-height:640px){
+  .unbox-stage{gap:10px}
+  .envelope{margin-top:78px;height:158px}
+  .env-letter .script{font-size:24px}
+  .env-letter strong{font-size:30px}
+}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*:before,*:after{animation:none!important;transition:none!important}
@@ -267,7 +314,7 @@ dialog img{max-height:74svh;max-width:min(84vw,500px);margin:auto;border-radius:
           </svg>
           <p class="tagline">A little cake, a lot of love,<br>and our favourite people.</p>
           <time data-text="date"></time>
-          <a class="pill" href="#invitation"><svg class="icon" aria-hidden="true"><use href="#letter"/></svg>Open invitation</a>
+          <a class="pill open-invite" href="#invitation"><svg class="icon" aria-hidden="true"><use href="#letter"/></svg>Open invitation</a>
         </div>
         <div class="portrait">
           <svg class="frame" viewBox="0 0 400 500" aria-hidden="true">
@@ -365,6 +412,25 @@ dialog img{max-height:74svh;max-width:min(84vw,500px);margin:auto;border-radius:
       </div>
     </section>
   </main>
+  <div class="unbox" hidden>
+    <div class="unbox-stage" role="dialog" aria-modal="true" aria-labelledby="unbox-title">
+      <p class="label" id="unbox-title"><svg><use href="#star"/></svg>A little letter<svg><use href="#star"/></svg></p>
+      <div class="envelope" aria-hidden="true">
+        <div class="env-back"></div>
+        <div class="env-letter">
+          <span class="script">for you</span>
+          <strong data-text="name"></strong>
+          <span>turns One!</span>
+        </div>
+        <div class="env-pocket"></div>
+        <div class="env-flap"></div>
+        <div class="env-flap-open"></div>
+        <div class="env-seal"><svg><use href="#heart"/></svg></div>
+      </div>
+      <div class="unbox-sparkles" aria-hidden="true"></div>
+      <button class="link unbox-skip" type="button">Skip</button>
+    </div>
+  </div>
   <dialog aria-label="Baby photo album">
     <button class="close" aria-label="Close album">×</button>
     <img alt="">
@@ -506,6 +572,64 @@ cake.onclick=()=>{
     flight.onfinish=()=>bit.remove()
   }
 }
+
+// Open invitation plays a small envelope, then reveals the party note.
+const opener=$('.open-invite')
+const unbox=$('.unbox')
+const invitation=$('#invitation')
+let opening=false
+let openTimers=[]
+function clearOpenTimers(){
+  openTimers.forEach(clearTimeout)
+  openTimers=[]
+}
+function later(fn,ms){ openTimers.push(setTimeout(fn,ms)) }
+function finishOpening(){
+  clearOpenTimers()
+  opening=false
+  unbox.hidden=true
+  unbox.classList.remove('ready','open')
+  document.body.classList.remove('unboxing')
+  invitation.scrollIntoView({behavior:motion?'smooth':'auto',block:'start'})
+  invitation.focus({preventScroll:true})
+  const note=$('.note')
+  note.classList.remove('just-opened')
+  if(motion){
+    void note.offsetWidth
+    note.classList.add('just-opened')
+  }
+}
+function startOpening(){
+  if(opening) return
+  if(!motion){
+    finishOpening()
+    return
+  }
+  opening=true
+  clearOpenTimers()
+  unbox.hidden=false
+  unbox.classList.remove('open')
+  unbox.classList.add('ready')
+  document.body.classList.add('unboxing')
+  const sparkles=$('.unbox-sparkles')
+  sparkles.replaceChildren()
+  for(const [x,y,delay] of [[8,18,0],[22,8,80],[78,12,40],[90,28,120],[14,62,160],[84,58,90],[48,4,50]]){
+    sparkles.insertAdjacentHTML('beforeend',star)
+    sparkles.lastElementChild.style.cssText=`left:${x}%;top:${y}%;animation-delay:${delay}ms`
+  }
+  $('.unbox-skip').focus({preventScroll:true})
+  later(()=>unbox.classList.add('open'),480)
+  later(finishOpening,2800)
+}
+opener.onclick=e=>{
+  e.preventDefault()
+  startOpening()
+}
+$('.unbox-skip').onclick=finishOpening
+unbox.onclick=e=>{ if(e.target===unbox) finishOpening() }
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && opening) finishOpening()
+})
 
 // Only play after the music button is pressed.
 const music=$('.music')
