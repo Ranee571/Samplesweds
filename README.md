@@ -2,7 +2,7 @@
 
 Use Node 22.12+ and run `npm ci`, then `npm run dev`. Open the local address shown in the terminal. The home page lists every sample invitation; choose one to preview it, including on a phone.
 
-`npm test` checks countdown boundaries, map destinations and sharing. `npm run build` type-checks the Malabar app and creates `dist/`; `npm run preview` serves the production build locally.
+`npm test` checks countdown boundaries, map destinations and sharing. `npm run build` type-checks the Malabar app, creates `dist/`, and copies every invitation sample into that folder so a host can open them. `npm run preview` serves the production build locally.
 
 The Malabar React source is available at `/malabar-app.html` during development. The shareable phone export remains `Malabar-Wedding.html`.
 
