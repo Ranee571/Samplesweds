@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1c2430">
+  <title>Invitation gallery</title>
+  <style>
+    :root {
+      --ink: #1b2430;
+      --muted: #5c6774;
+      --paper: #f4efe6;
+      --card: #fffdf8;
+      --line: #e4d9c8;
+      --gold: #b0894f;
+      --shadow: 0 18px 40px #1b24301a;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font: 500 15px/1.5 "Avenir Next", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 500px at 10% -10%, #fff8ea, transparent 55%),
+        linear-gradient(#efe6d8, #f7f3ec 40%, #efe8dc);
+    }
+    button, input, a { font: inherit; }
+    [hidden] { display: none !important; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 2px solid #1b2430; outline-offset: 3px; }
+    .app { height: 100dvh; display: grid; grid-template-columns: minmax(280px, 360px) 1fr; overflow: hidden; }
+    .list {
+      padding: calc(28px + var(--safe-top)) 22px calc(28px + var(--safe-bottom));
+      border-right: 1px solid var(--line);
+      background: #fffdf8cc;
+      backdrop-filter: blur(12px);
+      overflow: auto;
+    }
+    .brand { margin: 0 0 6px; font: 600 13px/1.4 "Avenir Next", sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+    h1 { margin: 0; font: 500 clamp(32px, 4vw, 44px)/1.05 "Iowan Old Style", Palatino, Georgia, serif; letter-spacing: -.03em; }
+    .lede { margin: 12px 0 22px; color: var(--muted); }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .filters button, .search {
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 999px;
+      min-height: 40px;
+      padding: 8px 14px;
+      color: var(--ink);
+    }
+    .filters button[aria-pressed="true"] { background: var(--ink); color: #fff8ee; border-color: var(--ink); }
+    .search { width: 100%; border-radius: 14px; margin-bottom: 16px; }
+    .samples { display: grid; gap: 10px; }
+    .card {
+      width: 100%;
+      text-align: left;
+      border: 1px solid transparent;
+      background: var(--card);
+      border-radius: 18px;
+      padding: 14px 14px 14px 16px;
+      box-shadow: 0 1px 0 #fff, var(--shadow);
+      display: grid;
+      grid-template-columns: 10px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      min-height: 76px;
+    }
+    .card[aria-selected="true"] { border-color: #c9a56a; background: #fff8ee; }
+    .swatch { width: 10px; height: 42px; border-radius: 99px; }
+    .card strong { display: block; font: 600 20px/1.15 "Iowan Old Style", Palatino, Georgia, serif; }
+    .card span span { color: var(--muted); font-size: 13px; }
+    .card .kind { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+    .stage { display: grid; grid-template-rows: auto 1fr; min-width: 0; min-height: 0; height: 100%; background: #171d27; }
+    .bar {
+      display: flex; align-items: center; gap: 12px;
+      padding: calc(12px + var(--safe-top)) 16px 12px;
+      color: #f7f1e6;
+      background: #1c2430;
+    }
+    .bar h2 { margin: 0; font: 500 20px/1.2 "Iowan Old Style", Palatino, Georgia, serif; }
+    .bar p { margin: 2px 0 0; color: #d7c7ad; font-size: 13px; }
+    .bar .spacer { flex: 1; }
+    .bar a, .back {
+      color: #f7f1e6;
+      text-decoration: none;
+      border: 1px solid #ffffff33;
+      border-radius: 999px;
+      min-height: 42px;
+      padding: 8px 14px;
+      display: inline-flex;
+      align-items: center;
+      background: #ffffff0d;
+    }
+    .frame { position: relative; min-height: 0; background: #0e131b; }
+    iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; display: block; }
+    .empty {
+      height: 100%;
+      display: grid;
+      place-items: center;
+      color: #efe4d2;
+      text-align: center;
+      padding: 32px;
+    }
+    .status { position: absolute; inset: auto 16px 16px auto; background: #1c2430ee; color: #fff8ee; border-radius: 999px; padding: 8px 12px; font-size: 13px; }
+    .back { display: none; }
+    @media (max-width: 860px) {
+      .app { grid-template-columns: 1fr; height: auto; min-height: 100dvh; overflow: visible; }
+      .list { border-right: 0; padding-inline: 16px; }
+      .stage { display: none; position: fixed; inset: 0; z-index: 5; height: 100dvh; }
+      body.previewing .list { display: none; }
+      body.previewing .stage { display: grid; }
+      .back { display: inline-flex; }
+      .bar { gap: 8px; padding-inline: 12px; }
+      .bar h2 { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 38vw; }
+      .bar p { display: none; }
+      .bar a, .back { min-height: 40px; padding: 8px 12px; white-space: nowrap; font-size: 14px; }
+      .frame { min-height: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="list" aria-label="Invitation samples">
+      <p class="brand">Sample collection</p>
+      <h1>Choose an invitation</h1>
+      <p class="lede">Nine finished pages, each with its own design. Tap one to preview it here, including on a phone.</p>
+      <input class="search" id="search" type="search" placeholder="Search by name or occasion" aria-label="Search invitations">
+      <div class="filters" role="group" aria-label="Filter by occasion">
+        <button type="button" data-filter="All" aria-pressed="true">All</button>
+        <button type="button" data-filter="Wedding" aria-pressed="false">Wedding</button>
+        <button type="button" data-filter="Housewarming" aria-pressed="false">Housewarming</button>
+        <button type="button" data-filter="Birthday" aria-pressed="false">Birthday</button>
+      </div>
+      <div class="samples" id="samples" role="listbox" aria-label="Invitation list"></div>
+    </aside>
+    <section class="stage" aria-label="Invitation preview">
+      <header class="bar">
+        <button class="back" id="back" type="button">Back</button>
+        <div>
+          <h2 id="preview-title">Preview</h2>
+          <p id="preview-note">Select a sample from the list.</p>
+        </div>
+        <span class="spacer"></span>
+        <a id="open" href="./First-Birthday.html" target="_blank" rel="noopener">Open full page</a>
+      </header>
+      <div class="frame">
+        <div class="empty" id="empty">Choose a sample to see it here.</div>
+        <iframe id="preview" title="Invitation preview" hidden allow="autoplay"></iframe>
+        <div class="status" id="status" hidden>Loading preview…</div>
+      </div>
+    </section>
+  </div>
+  <script>
+    const samples = [
+      { id: 'birthday', file: 'First-Birthday.html', title: 'Noah Turns One', occasion: 'Birthday', note: 'Blue storybook invitation for a small family party', color: '#7eb3d8' },
+      { id: 'kerala-home', file: 'Kerala-Housewarming.html', title: 'Nilavu', occasion: 'Housewarming', note: 'Modern Kerala home in mulberry and gold', color: '#58223e' },
+      { id: 'london-home', file: 'Housewarming.html', title: 'Rosewood Avenue', occasion: 'Housewarming', note: 'London townhouse with a 3D opening', color: '#193d32' },
+      { id: 'hindu', file: 'Sreelesh-and-Aswathi.html', title: 'Sreelesh & Aswathi', occasion: 'Wedding', note: 'Traditional Hindu invitation that opens like a card', color: '#1f6b4a' },
+      { id: 'dance', file: 'First-Dance.html', title: 'Jude & Clara', occasion: 'Wedding', note: 'Christian wedding with a 3D first dance', color: '#6b3d2e' },
+      { id: 'arabic', file: 'Arabic-Wedding.html', title: 'Noora & Ilyas', occasion: 'Wedding', note: 'Arabic wedding with mosque light and calligraphy', color: '#1d4a45' },
+      { id: 'burgundy', file: 'Burgundy-Wedding.html', title: 'Burgundy wedding', occasion: 'Wedding', note: 'A deep burgundy version of the courtyard invitation', color: '#7a2430' },
+      { id: 'courtyard', file: 'Noora-and-Ilyas.html', title: 'Courtyard invitation', occasion: 'Wedding', note: 'Noora and Ilyas, with hanging lamps and event cards', color: '#c9a15b' },
+      { id: 'malabar', file: 'Malabar-Wedding.html', title: 'Malabar wedding', occasion: 'Wedding', note: 'Cream Malabar invitation in English, Malayalam and Arabic', color: '#d8b27a' }
+    ]
+    const list = document.getElementById('samples')
+    const search = document.getElementById('search')
+    const preview = document.getElementById('preview')
+    const empty = document.getElementById('empty')
+    const status = document.getElementById('status')
+    const title = document.getElementById('preview-title')
+    const note = document.getElementById('preview-note')
+    const open = document.getElementById('open')
+    const narrow = matchMedia('(max-width: 860px)')
+    let filter = 'All'
+    let current = ''
+
+    function visible() {
+      const query = search.value.trim().toLowerCase()
+      return samples.filter(sample => {
+        const occasion = filter === 'All' || sample.occasion === filter
+        const text = `${sample.title} ${sample.occasion} ${sample.note}`.toLowerCase()
+        return occasion && text.includes(query)
+      })
+    }
+
+    function renderList() {
+      const items = visible()
+      list.replaceChildren()
+      if (!items.length) {
+        list.innerHTML = '<p>No invitations match that search.</p>'
+        return
+      }
+      for (const sample of items) {
+        const button = document.createElement('button')
+        button.type = 'button'
+        button.className = 'card'
+        button.setAttribute('role', 'option')
+        button.setAttribute('aria-selected', String(sample.id === current))
+        button.dataset.id = sample.id
+        button.innerHTML = `<i class="swatch" style="background:${sample.color}"></i><span><strong>${sample.title}</strong><span>${sample.note}</span></span><span class="kind">${sample.occasion}</span>`
+        button.addEventListener('click', () => show(sample.id))
+        list.append(button)
+      }
+    }
+
+    function sampleFromHash() {
+      const id = decodeURIComponent(location.hash.slice(1))
+      return samples.find(sample => sample.id === id || sample.file === id)
+    }
+
+    function show(id, updateHash = true) {
+      const sample = samples.find(item => item.id === id)
+      if (!sample) return
+      current = sample.id
+      title.textContent = sample.title
+      note.textContent = sample.note
+      open.href = sample.file
+      empty.hidden = true
+      preview.hidden = false
+      status.hidden = false
+      preview.src = sample.file
+      document.body.classList.add('previewing')
+      if (updateHash) history.replaceState(null, '', `#${sample.id}`)
+      renderList()
+      if (narrow.matches) document.getElementById('back').focus()
+    }
+
+    function closePreview() {
+      document.body.classList.remove('previewing')
+      current = ''
+      preview.src = 'about:blank'
+      preview.hidden = true
+      empty.hidden = false
+      status.hidden = true
+      title.textContent = 'Preview'
+      note.textContent = 'Select a sample from the list.'
+      history.replaceState(null, '', location.pathname + location.search)
+      renderList()
+      search.focus()
+    }
+
+    preview.addEventListener('load', () => { status.hidden = true })
+    document.getElementById('back').addEventListener('click', closePreview)
+    search.addEventListener('input', renderList)
+    document.querySelectorAll('.filters button').forEach(button => {
+      button.addEventListener('click', () => {
+        filter = button.dataset.filter
+        document.querySelectorAll('.filters button').forEach(item => item.setAttribute('aria-pressed', String(item === button)))
+        renderList()
+      })
+    })
+    addEventListener('keydown', event => {
+      if (event.key === 'Escape' && document.body.classList.contains('previewing') && narrow.matches) closePreview()
+    })
+    addEventListener('hashchange', () => {
+      const sample = sampleFromHash()
+      if (sample) show(sample.id, false)
+      else if (narrow.matches) closePreview()
+    })
+
+    renderList()
+    const initial = sampleFromHash()
+    if (initial) show(initial.id, false)
+    else if (!narrow.matches) show(samples[0].id, false)
+  </script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+.invitation {
+  background: var(--paper);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.invitation::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .055;
+  background: url('/media/paper.webp');
+}
+.invitation h2:not(.eyebrow), .event h3 { font-size: clamp(2.5rem, 5vw, 4.5rem) }
+.invitation:lang(ml) :is(h1, h2:not(.eyebrow), h3) { font-size: clamp(1.7rem, 3.6vw, 3rem); line-height: 1.5 }
+#welcome, #celebrations, .album { padding: clamp(96px, 12vh, 150px) 6vw }
+#welcome {
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  background: radial-gradient(ellipse at top left, #f5cfad88, transparent 58%),
+              radial-gradient(ellipse at bottom right, #f7d9b666, transparent 65%);
+  box-shadow: inset 0 0 80px #b8832314;
+}
+#welcome::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 8px;
+  background: linear-gradient(90deg, #996427, #f4cd76, #996427);
+}
+.welcome-inner, .event {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  width: min(100%, 1120px);
+  margin: auto;
+  gap: 6%;
+  align-items: center;
+}
+.portrait {
+  position: relative;
+  padding: 9px;
+  border: 1px solid #b08c51;
+  outline: 1px solid #c5aa6e;
+  outline-offset: 5px;
+  border-radius: 49% 49% 6px 6px / 39% 39% 6px 6px;
+  aspect-ratio: 4/5;
+}
+.portrait::after {
+  content: '';
+  width: 54px;
+  height: 54px;
+  background: #fff5e2 url('/flower.svg') center / 80% no-repeat;
+  border-radius: 50%;
+  border: 3px double var(--gold);
+  position: absolute;
+  bottom: -28px;
+  left: calc(50% - 30px);
+}
+.portrait img, .photos img, .event-art img {
+  display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit;
+}
+.intro h1 { font-size: clamp(3.4rem, 6vw, 6rem); margin: 24px 0; letter-spacing: -.04em }
+.intro h1:not(:lang(en)) { letter-spacing: normal }
+.intro .amp { font-size: .68em; color: var(--bronze) }
+.intro > p:not(.eyebrow) { max-width: 46ch; margin: 0 auto; text-wrap: pretty }
+.families { display: grid; grid-template-columns: 1fr 1fr; margin: 36px 0 }
+.families p { font-size: .93rem; padding: 0 14px; text-wrap: balance }
+.families p + p { border-inline-start: 1px solid #be9c60 }
+.families strong, .details strong {
+  display: block;
+  font: 600 1.9rem/1.4 var(--display);
+  margin-bottom: 5px;
+}
+.families strong:lang(ml), .details strong:lang(ml) { font-size: 1.15rem }
+.primary, .map-actions button {
+  padding: 12px 24px;
+  background: var(--cinnamon);
+  color: var(--paper);
+  border-radius: 50px;
+  font-size: .9rem;
+  min-height: 48px;
+  font-weight: 600;
+}
+.primary:hover { background: var(--ink); translate: 0 -2px }
+.countdown, footer {
+  background: radial-gradient(ellipse at center, #fff7e8, var(--champagne) 88%);
+  border-block: 4px double #c5975b;
+  padding: 60px 4vw;
+}
+.countdown .eyebrow { font-family: var(--body) }
+[role=timer] { margin: 24px auto 0; display: flex; justify-content: center }
+[role=timer] span { width: min(155px, 24vw); font-size: .87rem }
+[role=timer] span + span { border-inline-start: 1px solid #bd863d77 }
+[role=timer] b { display: block; font: 500 clamp(2.7rem, 6vw, 5rem)/1.15 var(--display); font-variant-numeric: lining-nums tabular-nums }
+.revealed [role=timer] b { animation: tick .38s ease-out }
+@keyframes tick { from { opacity: .55; transform: translateY(-4px) rotateX(28deg) } }
+#celebrations { padding-bottom: 0 }
+#celebrations h2 { margin: .25em auto .55em }
+nav { display: flex; justify-content: center; margin-bottom: 34px }
+nav a { padding: 12px clamp(15px, 3vw, 44px); border-bottom: 1px solid #ccb57c; font-weight: 600 }
+nav a:hover { background: #be9c6017 }
+nav a[aria-current] { color: var(--bronze); position: relative }
+nav a[aria-current]::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: currentColor;
+  animation: unfurl .45s;
+}
+.event {
+  border: 1px solid #be9c60;
+  outline: 1px solid #be9c60;
+  outline-offset: 5px;
+  max-width: 1010px;
+  background: #fffdf577;
+  gap: 0;
+  box-shadow: 0 16px 44px #9151240d;
+}
+.event-art { aspect-ratio: 1; position: relative; background: linear-gradient(135deg, #f1cea5, #fff2df, #efc392); overflow: hidden }
+.revealed .event-art img, dialog[open] img { animation: develop .8s ease-out }
+.revealed .details { animation: lift .55s ease-out }
+@keyframes develop { from { opacity: .4; scale: 1.06 } }
+.mylanchi img { clip-path: ellipse(34% 45% at center) }
+.mylanchi::after { content: ''; position: absolute; inset: 4% 15%; border: 1px solid var(--gold); border-radius: 50% }
+.details { padding: 36px 16px }
+.details h3 { color: var(--bronze) }
+.details time { display: block; margin: 18px auto; font-weight: 600; line-height: 1.8 }
+.details p { margin: 18px auto 24px }
+.details p::before { content: ''; display: block; width: 56px; height: 1px; background: #b89151; margin: 18px auto }
+.details strong { display: inline }
+.map-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px }
+.map-actions button { color: var(--cinnamon); background: transparent; border: 1px solid var(--cinnamon) }
+.map-actions button:hover { background: #eee5ce }
+iframe { width: 100%; height: 330px; border: none; grid-column: 1/-1 }
+.photos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(8px, 1.5vw, 26px);
+  width: min(100%, 1160px);
+  margin: 36px auto 0;
+}
+.photos button { position: relative; aspect-ratio: 1; overflow: hidden }
+.photos svg { color: white; position: absolute; bottom: 12px; right: 12px; filter: drop-shadow(0 1px 3px #111) }
+.photos img { transition: transform .5s }
+.photos button:hover img { transform: scale(1.05) }
+body:has(dialog[open]) { overflow: hidden }
+dialog { background: transparent; border: none; color: white; padding: 5px; max-width: 95vw }
+dialog::backdrop { background: #311c13f5 }
+dialog img { display: block; width: min(90vw, 68svh, 680px); touch-action: pan-y pinch-zoom }
+dialog button { width: 46px; height: 46px; flex: none; border-radius: 50% }
+dialog button:hover { background: #ffffff26 }
+.close { display: flex; margin-inline-start: auto }
+.gallery-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; max-width: min(90vw, 68svh, 680px) }
+.gallery-nav:lang(ar) svg { transform: rotate(180deg) }
+footer { border-bottom: none; padding-block: 68px }
+footer p { font: 400 clamp(2rem, 4vw, 3.4rem)/1.3 var(--display); margin: 24px auto 36px; text-wrap: balance }
+footer p:lang(ml) { font-size: 1.55rem; line-height: 1.7 }
+footer button { display: flex; color: var(--bronze); margin: 18px auto 0; font-size: .9rem; min-height: 44px }
+footer button:hover { color: var(--ink) }
+
+.opening .welcome-inner { animation: approach 1.65s cubic-bezier(.25,.6,.25,1) }
+@keyframes approach { from { transform: scale(.88) } }
+.portrait::after { animation: turn 26s linear infinite }
+@keyframes turn { to { rotate: 360deg } }
+.opening .intro > * { animation: lift .65s .65s backwards }
+.opening .intro h1 { animation-delay: .8s }
+.opening .intro .families { animation-delay: .94s }
+.opening .intro a { animation-delay: 1s }
+.revealed > :is(h2, p, nav), .photos.revealed button {
+  animation: lift .65s ease-out backwards;
+}
+.photos.revealed button:nth-child(2) { animation-delay: .1s }
+.photos.revealed button:nth-child(3) { animation-delay: .2s }
+.photos.revealed button:nth-child(4) { animation-delay: .3s }
+.revealed .divider { animation: unfurl .9s }
+@media (max-width: 860px) {
+  .welcome-inner, .event { grid-template-columns: 1fr }
+  .welcome-inner { gap: 48px }
+  .portrait { width: min(62vw, 310px); margin: auto }
+  .event { max-width: 520px }
+  .event-art { width: 100%; height: clamp(195px, 65vw, 320px) }
+  .henna { height: 100% }
+  .mylanchi img { clip-path: ellipse(24% 45% at center) }
+  .mylanchi::after { inset-inline: 23% }
+  .photos { grid-template-columns: repeat(2, 1fr) }
+  .album { padding-block: 70px }
+}
+@media (max-width: 540px) {
+  .families p { padding: 0 7px; font-size: .84rem }
+  .intro h1 { font-size: 13vw }
+  .eyebrow { font-size: .69rem; letter-spacing: .22em }
+  .invitation:lang(ml) .eyebrow { font-size: .9rem }
+  .invitation:lang(ml) [role=timer] span { font-size: .68rem }
+  .invitation:lang(ml) [role=timer] b { font-size: 1.9rem }
+  nav a { flex: 1; font-size: .91rem; padding-inline: 6px }
+  .map-actions > :is(button, a) { padding: 10px 14px; font-size: .82rem }
+  footer .gold-button { padding-inline: 18px; letter-spacing: .07em; font-size: .74rem }
+}
